@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dashboard de Clima - Consulta el clima actual de cualquier ciudad del mundo" />
+  <title>Dashboard de Clima 🌤️</title>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <div class="contenedor">
+
+    <header class="cabecera">
+      <span class="cabecera-icono" role="img" aria-label="Nube con sol">🌤️</span>
+      <h1>Dashboard de Clima</h1>
+      <p>Consulta el clima actual de cualquier ciudad del mundo</p>
+    </header>
+
+    <main>
+      <form id="formulario-busqueda" class="seccion-busqueda" novalidate>
+
+        <label for="input-ciudad" class="visualmente-oculto">
+          Nombre de la ciudad
+        </label>
+
+        <input
+          type="text"
+          id="input-ciudad"
+          class="input-busqueda"
+          placeholder="Escribe el nombre de una ciudad..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Nombre de la ciudad"
+        />
+
+        <button
+          type="submit"
+          id="btn-buscar"
+          class="boton-buscar"
+        >
+          Buscar
+        </button>
+      </form>
+
+      <div
+        id="mensaje-error"
+        class="mensaje-error"
+        role="alert"
+        aria-live="polite"
+      >
+
+      </div>
+
+      <div id="cargando" class="cargando" aria-label="Cargando...">
+        <div class="spinner"></div>
+        <p>Buscando información del clima...</p>
+      </div>
+
+      <div id="sin-datos" class="sin-datos">
+        <span class="sin-datos-icono" role="img" aria-label="Lupa">🔍</span>
+        <h3>Ninguna ciudad consultada aún</h3>
+        <p>Escribe el nombre de una ciudad para ver el clima actual</p>
+      </div>
+
+      <div id="resultados" class="grid-resultados" aria-live="polite">
+
+      </div>
+    </main>
+
+    <footer class="pie-pagina">
+      <p>
+        Datos meteorológicos proporcionados por
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener">
+          Open-Meteo
+        </a>
+        — API gratuita y de código abierto
+      </p>
+    </footer>
+
+  </div>
+
+  <script src="scripts/state.js"></script>
+  <script src="scripts/persistence.js"></script>
+  <script src="scripts/service.js"></script>
+  <script src="scripts/ui.js"></script>
+  <script src="scripts/main.js"></script>
+
+</body>
+</html>
